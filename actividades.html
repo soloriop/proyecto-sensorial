@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividades Sensoriales</title>
+
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Actividades Sensoriales</h1>
+    <p>Seleccione un sentido para visualizar las actividades por nivel.</p>
+</header>
+
+<nav>
+    <button onclick="mostrarTab('visual')">👁️ Visual</button>
+    <button onclick="mostrarTab('auditivo')">👂 Auditivo</button>
+    <button onclick="mostrarTab('tactil')">✋ Táctil</button>
+    <button onclick="mostrarTab('gustativo')">👅 Gustativo</button>
+</nav>
+
+<main>
+
+<section id="visual" class="tab activa">
+
+<h2>👁️ Visual</h2>
+
+<div class="nivel">
+
+<h3>Nivel 1 - Rompecabezas</h3>
+
+<p>Ordena las piezas hasta formar la imagen.</p>
+
+<div id="rompecabezas"></div>
+
+<button onclick="mezclar()">Mezclar</button>
+
+</div>
+
+<script src="js/rompecabezas.js"></script>
+
+<div class="nivel">
+<h3>Nivel 2 - Encuentra las diferencias</h3>
+<img src="imagenes/visual/Gemini_Generated_Image_ipdjhjipdjhjipdj.png">
+<p>Encuentra al menos 10 diferencias.</p>
+</div>
+
+<div class="nivel">
+<h3>Nivel 3 - Ilusión óptica</h3>
+<img src="imagenes/visual/ilusion-optica.jpg">
+<p>Describe qué observas.</p>
+</div>
+
+<div class="nivel">
+<h3>Nivel 4 - Relajación visual</h3>
+<img src="imagenes/visual/paisajes.jpg">
+<p>Observa la imagen durante un minuto.</p>
+</div>
+
+</section>
+
+<section id="auditivo" class="tab">
+
+<h2>👂 Auditivo</h2>
+
+<div class="nivel">
+<h3>Nivel 1 - Sonidos de animales</h3>
+
+<audio controls>
+<source src="audios/animales.mp3">
+</audio>
+
+<p>Identifica los animales escuchados.</p>
+</div>
+
+<div class="nivel">
+<h3>Nivel 2 - Sonidos ambientales</h3>
+
+<audio controls>
+<source src="audios/lluvia.mp3">
+</audio>
+
+<p>Reconoce los sonidos presentes.</p>
+</div>
+
+<div class="nivel">
+<h3>Nivel 3 - Música instrumental</h3>
+
+<audio controls>
+<source src="audios/piano.mp3">
+</audio>
+
+<p>Describe las emociones que transmite.</p>
+</div>
+
+<div class="nivel">
+<h3>Nivel 4 - Relajación auditiva</h3>
+
+<audio controls>
+<source src="audios/relajacion.mp3">
+</audio>
+
+<p>Realiza respiraciones profundas mientras escuchas.</p>
+</div>
+
+</section>
+
+<section id="tactil" class="tab">
+
+<h2>✋ Táctil</h2>
+
+<div class="nivel">
+<h3>Nivel 1 - Exploración</h3>
+<br>
+<h4>Explora diferentes texturas con las manos.</h4>
+<ul>
+<li>Algodón</li>
+<li>Arena</li>
+<li>Plastilina</li>
+<li>Esponja</li>
+</ul>
+
+<img src="imagenes/tactil/texturas.png">
+
+
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 2 - Clasificación</h3>
+
+<img src="imagenes/tactil/Gemini_Generated_Image_ybw4j3ybw4j3ybw4.png">
+
+<p>Clasifica las texturas según sus características.</p>
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 3 - Caja misteriosa</h3>
+<br>
+<h4> Introduce la mano e intenta adivinar el objeto que esta dentro mediante el tacto </h4>
+
+<img src="imagenes/tactil/caja-misteriosa.jpg">
+
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 4 - Materiales suaves</h3>
+
+<img src="imagenes/tactil/materiales-suaves.jpg">
+
+<p>Manipula materiales suaves y cómodos.</p>
+
+</div>
+
+</section>
+
+<section id="gustativo" class="tab">
+
+<h2>👅 Gustativo</h2>
+
+<div class="nivel">
+<h3>Nivel 1</h3>
+
+<ul>
+<li>Dulce</li>
+<li>Salado</li>
+</ul>
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 2</h3>
+
+<ul>
+<li>Manzana</li>
+<li>Naranja</li>
+<li>Plátano</li>
+</ul>
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 3</h3>
+
+<p>Identificar sabores con los ojos cerrados.</p>
+
+</div>
+
+<div class="nivel">
+<h3>Nivel 4</h3>
+
+<ul>
+<li>Yogurt</li>
+<li>Frutas suaves</li>
+<li>Galletas simples</li>
+</ul>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="js/actividades.js"></script>
+
+</body>
+</html>

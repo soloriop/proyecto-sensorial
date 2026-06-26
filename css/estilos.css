@@ -1,0 +1,150 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#4e54c8;
+    --secondary:#8f94fb;
+    --text-dark:#2d3436;
+    --bg-light:#f5f7fa;
+}
+
+body{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(135deg,var(--bg-light) 0%, #c3cfe2 100%);
+    color:var(--text-dark);
+    min-height:100vh;
+    padding:30px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+header p{
+    color:#666;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+nav button{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all .2s ease;
+}
+
+nav button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(78,84,200,.4);
+}
+
+.tab{
+    display:none;
+    max-width:1000px;
+    margin:auto;
+}
+
+.tab.activa{
+    display:block;
+    animation:fadeIn .4s ease;
+}
+
+.nivel{
+    background:rgba(255,255,255,.95);
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.nivel h2{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.nivel p{
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+img{
+    width:100%;
+    max-width:700px;
+    display:block;
+    margin:15px auto;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+audio{
+    width:100%;
+    margin-top:15px;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:10px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+#rompecabezas{
+
+width:300px;
+height:300px;
+
+display:grid;
+
+grid-template-columns:repeat(3,100px);
+grid-template-rows:repeat(3,100px);
+
+gap:2px;
+
+margin:auto;
+
+}
+
+.pieza{
+
+width:100px;
+height:100px;
+
+background-image:url("../imagenes/visual/paisaje.jpg");
+background-size:300px 300px;
+
+cursor:grab;
+
+border:1px solid #444;
+
+}

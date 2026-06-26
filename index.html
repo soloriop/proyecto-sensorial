@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - Evaluación Sensorial</title>
+  <style>
+    :root {
+      --primary: #4e54c8;
+      --secondary: #8f94fb;
+      --text-dark: #2d3436;
+      --bg-light: #f5f7fa;
+      --warning-bg: #fff3cd;
+      --warning-text: #856404;
+      --warning-border: #ffeeba;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; margin: 0; padding: 20px;
+      background: linear-gradient(135deg, var(--bg-light) 0%, #c3cfe2 100%);
+    }
+    .contenedor {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px; border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 100%; max-width: 480px;
+      animation: fadeIn 0.8s ease-out;
+    }
+    h2 { color: var(--primary); text-align: center; margin-top: 0; margin-bottom: 20px; }
+
+    .aviso-legal {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      text-align: justify;
+    }
+    .aviso-legal strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .form-group { margin-bottom: 15px; text-align: left; }
+    label { display: block; font-size: 14px; color: #666; margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%; padding: 12px;
+      border: 1px solid #ddd; border-radius: 8px;
+      box-sizing: border-box; font-size: 15px;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus { border-color: var(--primary); outline: none; }
+
+    button {
+      width: 100%; padding: 14px; margin-top: 20px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white; border: none; border-radius: 8px;
+      font-size: 16px; font-weight: bold; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="contenedor">
+  <h2>Expediente Sensorial</h2>
+
+  <div class="aviso-legal">
+    <strong>⚠️ Importante antes de comenzar:</strong>
+    Esta evaluación es un proyecto con fines de estudio e investigación preliminar. Sus resultados no constituyen un diagnóstico médico, psicológico ni terapéutico oficial. Si experimentas molestias o incomodidad sensorial en tu día a día, te recomendamos consultar a un profesional de la salud especialista en integración sensorial.
+  </div>
+
+  <div class="form-group">
+    <label for="nombre">Nombre completo</label>
+    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+  </div>
+
+  <div class="form-group" style="display: flex; gap: 15px;">
+    <div style="flex: 1;">
+      <label for="edad">Edad</label>
+      <input type="number" id="edad" placeholder="Años" min="1" max="120" required>
+    </div>
+    <div style="flex: 1;">
+      <label for="genero">Género</label>
+      <select id="genero">
+        <option value="" disabled selected>Selecciona...</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="ocupacion">Ocupación / Escolaridad</label>
+    <input type="text" id="ocupacion" placeholder="Ej. Estudiante, Oficinista..." required>
+  </div>
+
+  <button onclick="iniciar()">Entiendo y deseo continuar</button>
+</div>
+
+<script>
+  function iniciar() {
+    const nombre = document.getElementById('nombre').value;
+    const edad = document.getElementById('edad').value;
+    const genero = document.getElementById('genero').value;
+    const ocupacion = document.getElementById('ocupacion').value;
+
+    if(!nombre || !edad || !genero || !ocupacion) {
+      return alert("Por favor, completa todos los campos del expediente.");
+    }
+
+    const datosUsuario = { nombre, edad, genero, ocupacion };
+    localStorage.setItem('datosUsuario', JSON.stringify(datosUsuario));
+
+    window.location.href = 'test.html';
+  }
+</script>
+</body>
+</html>

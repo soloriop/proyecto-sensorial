@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluación en curso</title>
+  <style>
+    :root {
+      --primary: #4e54c8;
+      --text-dark: #2d3436;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; margin: 0;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      overflow: hidden;
+    }
+    .contenedor {
+      background: white; padding: 40px; border-radius: 15px;
+      text-align: center; width: 100%; max-width: 550px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    #bloque-pregunta { animation: slideIn 0.5s ease-out forwards; }
+
+    .barra-progreso-bg {
+      background-color: #eee; border-radius: 10px;
+      height: 8px; width: 100%; margin-bottom: 20px; overflow: hidden;
+    }
+    #barra-progreso-fill {
+      background-color: var(--primary); height: 100%; width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    #progreso { font-size: 14px; color: #888; font-weight: bold; margin-bottom: 5px; }
+    #categoria { color: var(--primary); font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    #pregunta { font-size: 20px; color: var(--text-dark); margin: 20px 0; min-height: 60px; }
+
+    #contenedor-estimulo {
+      margin: 20px 0;
+      min-height: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .estimulo-rayas {
+      width: 100%; height: 120px; border-radius: 8px;
+      background: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
+      animation: moverRayas 1.5s linear infinite;
+    }
+    .estimulo-colores {
+      width: 100%; height: 120px; border-radius: 8px;
+      animation: parpadeoColores 0.8s infinite alternate;
+    }
+
+    @keyframes moverRayas { from { background-position: 0 0; } to { background-position: 42px 42px; } }
+    @keyframes parpadeoColores { 0% { background: #ff0000; } 33% { background: #00ff00; } 66% { background: #0000ff; } 100% { background: #ffff00; } }
+
+    .opciones { display: flex; flex-direction: column; gap: 10px; }
+    button {
+      padding: 15px; background: #f8f9fa; border: 2px solid #e9ecef;
+      border-radius: 8px; cursor: pointer; text-align: center;
+      font-size: 16px; font-weight: 500; color: #495057;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background: var(--primary); color: white; border-color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    @keyframes slideIn { 0% { opacity: 0; transform: translateX(30px); } 100% { opacity: 1; transform: translateX(0); } }
+    .reanimar { animation: none !important; }
+  </style>
+</head>
+<body>
+<div class="contenedor">
+  <div id="progreso">Pregunta 1 de 28</div>
+  <div class="barra-progreso-bg"><div id="barra-progreso-fill"></div></div>
+
+  <div id="bloque-pregunta">
+    <h2 id="categoria">Categoría</h2>
+
+    <div id="contenedor-estimulo"></div>
+
+    <h3 id="pregunta">Cargando...</h3>
+
+    <div class="opciones">
+      <button onclick="responder(0)">No me molesta nada</button>
+      <button onclick="responder(3.3)">Me incomoda un poco</button>
+      <button onclick="responder(6.6)">Me molesta bastante</button>
+      <button onclick="responder(10)">Me resulta insoportable</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const categorias = ["Visual", "Auditivo", "Táctil", "Olfativo", "Gustativo", "Propioceptivo", "Vestibular"];
+  let puntos = [0,0,0,0,0,0,0];
+  let conteo = [0,0,0,0,0,0,0];
+  let index = 0;
+
+  const banco = [
+    { cat: 0, txt: "Observa el patrón de arriba por 5 segundos. ¿Te genera dolor de cabeza, mareo o tensión en los ojos?", estimuloHTML: '<div class="estimulo-rayas"></div>' },
+    { cat: 0, txt: "Observa el cambio de colores brillantes. ¿Te sientes abrumado, irritado o necesitas apartar la vista?", estimuloHTML: '<div class="estimulo-colores"></div>' },
+    { cat: 0, txt: "¿Prefieres reducir el brillo de las pantallas porque te resultan muy intensas?" },
+    { cat: 0, txt: "¿Te cuesta concentrarte en lugares con muchos colores o elementos visuales?" },
+
+    { cat: 1, txt: "Reproduce el audio (usa auriculares). ¿Te causa ansiedad, irritación o ganas físicas de apagarlo?", estimuloHTML: '<audio controls src="assets/audio/ruido_blanco.mp3" style="width:100%"></audio>' },
+    { cat: 1, txt: "Reproduce este sonido de alta frecuencia. ¿Sientes dolor o una molestia insoportable en los oídos?", estimuloHTML: '<audio controls src="assets/audio/frecuencia_alta.mp3" style="width:100%"></audio>' },
+    { cat: 1, txt: "Reproduce este audio de personas masticando. ¿Te genera enojo o una incomodidad extrema (Misofonía)?", estimuloHTML: '<audio controls src="assets/audio/masticar.mp3" style="width:100%"></audio>' },
+    { cat: 1, txt: "¿Te sobresaltas fácilmente con sonidos inesperados?" },
+
+    { cat: 2, txt: "Imagina pasar tus uñas por una pizarra o frotar un algodón seco. ¿Esa textura te genera escalofríos o repulsión?" },
+    { cat: 2, txt: "¿Las etiquetas de la ropa suelen molestarte?" },
+    { cat: 2, txt: "¿Evitas tocar ciertos materiales por la sensación que producen?" },
+    { cat: 2, txt: "¿Te incomoda el contacto físico inesperado?" },
+
+    { cat: 3, txt: "¿Los olores intensos te causan malestar?" },
+    { cat: 3, txt: "¿Percibes olores que otros no notan?" },
+    { cat: 3, txt: "¿Algunos perfumes o productos de limpieza te resultan desagradables?" },
+    { cat: 3, txt: "¿Los olores intensos afectan tu concentración o estado de ánimo?" },
+
+    { cat: 4, txt: "¿Evitas ciertos alimentos debido a su sabor?" },
+    { cat: 4, txt: "¿La textura de algunos alimentos te resulta desagradable?" },
+    { cat: 4, txt: "¿Eres sensible a sabores muy fuertes o condimentados?" },
+    { cat: 4, txt: "¿Prefieres comer siempre alimentos conocidos en lugar de probar nuevos?" },
+
+    { cat: 5, txt: "¿Sueles chocar accidentalmente con objetos o personas?" },
+    { cat: 5, txt: "¿Te cuesta calcular cuánta fuerza aplicar al levantar o sostener algo?" },
+    { cat: 5, txt: "¿Necesitas mirar tus manos o pies para realizar ciertos movimientos con precisión?" },
+    { cat: 5, txt: "¿A veces tienes dificultad para saber en qué posición se encuentra tu cuerpo sin observarlo?" },
+
+    { cat: 6, txt: "¿Te mareas fácilmente al viajar en automóvil o transporte público?" },
+    { cat: 6, txt: "¿Tienes dificultades para mantener el equilibrio en algunas situaciones?" },
+    { cat: 6, txt: "¿Los movimientos rápidos de la cabeza te provocan incomodidad o mareo?" },
+    { cat: 6, txt: "¿Te sientes inseguro al subir escaleras o caminar sobre superficies irregulares?" }
+  ];
+
+  function cargar() {
+    if (index >= banco.length) return finalizar();
+
+    document.getElementById('progreso').innerText = `Pregunta ${index + 1} de 28`;
+    document.getElementById('categoria').innerText = `Proceso ${categorias[banco[index].cat]}`;
+    document.getElementById('pregunta').innerText = banco[index].txt;
+
+    const contenedorEstimulo = document.getElementById('contenedor-estimulo');
+    if (banco[index].estimuloHTML) {
+      contenedorEstimulo.innerHTML = banco[index].estimuloHTML;
+    } else {
+      contenedorEstimulo.innerHTML = '';
+    }
+
+    const porcentaje = (index / banco.length) * 100;
+    document.getElementById('barra-progreso-fill').style.width = porcentaje + '%';
+
+    const bloque = document.getElementById('bloque-pregunta');
+    bloque.classList.add('reanimar');
+    void bloque.offsetWidth;
+    bloque.classList.remove('reanimar');
+  }
+
+  function responder(valor) {
+    document.getElementById('contenedor-estimulo').innerHTML = '';
+
+    puntos[banco[index].cat] += valor;
+    conteo[banco[index].cat] += 1;
+    index++;
+    cargar();
+  }
+
+  function finalizar() {
+    const promedios = puntos.map((total, i) => total / conteo[i]);
+    localStorage.setItem('resultadosTest', JSON.stringify(promedios));
+    window.location.href = 'resultados.html';
+  }
+
+  cargar();
+</script>
+</body>
+</html>

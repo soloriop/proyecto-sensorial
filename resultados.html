@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados - Evaluación Sensorial</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #4e54c8;
+      --secondary: #8f94fb;
+      --text-dark: #2d3436;
+      --bg-light: #f5f7fa;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; margin: 0; padding: 20px;
+      background: linear-gradient(135deg, var(--bg-light) 0%, #c3cfe2 100%);
+    }
+    .contenedor {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px; border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 100%; max-width: 650px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+    h2 { color: var(--primary); margin-bottom: 5px; }
+
+    .perfil-usuario {
+      background: #f8f9fa;
+      padding: 15px 20px;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary);
+      margin: 20px 0 30px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      text-align: left;
+      gap: 15px;
+    }
+    .perfil-item { font-size: 13px; color: #6c757d; }
+    .perfil-item span { display: block; font-size: 16px; font-weight: 600; color: var(--text-dark); margin-top: 3px; }
+
+    .recomendacion {
+      background: #e3f2fd; padding: 20px;
+      border-radius: 8px; border-left: 5px solid #007bff;
+      margin-top: 30px; text-align: left;
+    }
+    .recomendacion h3 { margin-top: 0; color: #0056b3; font-size: 18px; }
+    .recomendacion p { margin-bottom: 5px; color: #333; line-height: 1.5; }
+
+    button {
+      width: 100%; padding: 14px; margin-top: 25px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white; border: none; border-radius: 8px;
+      font-size: 16px; font-weight: bold; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    canvas { max-height: 400px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+<div class="contenedor">
+  <h2>Reporte de Integración Sensorial</h2>
+
+  <div class="perfil-usuario">
+    <div class="perfil-item">Nombre: <span id="res-nombre">-</span></div>
+    <div class="perfil-item">Edad: <span id="res-edad">-</span></div>
+    <div class="perfil-item">Género: <span id="res-genero">-</span></div>
+    <div class="perfil-item">Ocupación: <span id="res-ocupacion">-</span></div>
+  </div>
+
+  <canvas id="grafica"></canvas>
+
+  <div class="recomendacion" id="cajaRecomendacion">
+  </div>
+
+  <button onclick="reiniciar()">Realizar Nueva Evaluación</button>
+  <button onclick="window.location.href='actividades.html' " >Realizar Actividades Por Nivel</button>
+</div>
+
+<script>
+  const datosUsuarioRaw = localStorage.getItem('datosUsuario');
+  const resultadosRaw = localStorage.getItem('resultadosTest');
+
+  console.log("datosUsuario:", datosUsuarioRaw);
+console.log("resultadosTest:", resultadosRaw);
+
+  if(!datosUsuarioRaw || !resultadosRaw) {
+    window.location.href = 'index.html';
+  }
+
+  const datosUsuario = JSON.parse(datosUsuarioRaw);
+  const resultados = JSON.parse(resultadosRaw);
+  const categorias = ["Visual", "Auditivo", "Táctil", "Olfativo", "Gustativo", "Propioceptivo", "Vestibular"];
+
+  document.getElementById('res-nombre').innerText = datosUsuario.nombre;
+  document.getElementById('res-edad').innerText = datosUsuario.edad + " años";
+  document.getElementById('res-genero').innerText = datosUsuario.genero;
+  document.getElementById('res-ocupacion').innerText = datosUsuario.ocupacion;
+
+  const ctx = document.getElementById('grafica').getContext('2d');
+  new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: categorias,
+      datasets: [{
+        label: 'Nivel de Reactividad Sensorial',
+        data: resultados,
+        backgroundColor: 'rgba(78, 84, 200, 0.2)',
+        borderColor: 'rgba(78, 84, 200, 1)',
+        pointBackgroundColor: 'rgba(78, 84, 200, 1)',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: 'rgba(78, 84, 200, 1)',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+          grid: { color: 'rgba(0, 0, 0, 0.1)' },
+          suggestedMin: 0,
+          suggestedMax: 10,
+          ticks: { stepSize: 2 }
+        }
+      }
+    }
+  });
+
+  const valorMaximo = Math.max(...resultados);
+  const indiceMaximo = resultados.indexOf(valorMaximo);
+  const sistemaAfectado = categorias[indiceMaximo];
+
+  const pruebasFisicas = [
+    "Prueba Visual: Sigue la punta de un lápiz en movimiento formando un '8' en el aire a unos 30 cm de tu rostro. Debes hacerlo sin mover la cabeza, utilizando únicamente el seguimiento ocular.",
+    "Prueba Auditiva: Cierra los ojos. Un examinador deberá hacer un chasquido suave con los dedos en diferentes posiciones alrededor de tu cabeza. Intenta señalar con el dedo la dirección exacta del sonido.",
+    "Prueba Táctil: Introduce la mano en una caja o bolsa opaca e intenta identificar, utilizando únicamente el tacto, 5 texturas distintas (ejemplo: lija, algodón, metal frío, madera, tela de seda).",
+    "Prueba Olfativa: Con los ojos vendados, intenta identificar 3 recipientes que contengan olores cotidianos pero distintos entre sí (por ejemplo: granos de café, extracto de vainilla, alcohol o limón).",
+    "Prueba Gustativa: Realiza una prueba a ciegas con pequeñas gotas de soluciones en agua (una salada, una dulce, una ácida y una amarga) e identifica el sabor dominante en cada una.",
+    "Prueba Propioceptiva: Estando de pie, cierra los ojos, extiende ambos brazos hacia los lados y, de forma rápida y fluida, intenta tocar la punta de tu nariz alternando con el dedo índice de cada mano.",
+    "Prueba Vestibular: Levanta un pie del suelo e intenta mantener el equilibrio durante 15 segundos con los brazos a los costados. Si lo logras, inténtalo de nuevo, pero esta vez con los ojos cerrados."
+  ];
+
+  const caja = document.getElementById('cajaRecomendacion');
+  if(valorMaximo >= 3.3) {
+    caja.innerHTML = `
+                <h3>Recomendación de Evaluación Práctica</h3>
+                <p>Según las respuestas registradas, el sistema con mayor nivel de reactividad es el <strong>Sistema ${sistemaAfectado}</strong> (Puntuación: ${valorMaximo.toFixed(1)} / 10).</p>
+                <p style="margin-top: 10px;"><strong>Instrucciones para la prueba de verificación:</strong><br>${pruebasFisicas[indiceMaximo]}</p>
+            `;
+  } else {
+    caja.style.borderLeftColor = "#28a745";
+    caja.style.backgroundColor = "#d4edda";
+    caja.innerHTML = `
+                <h3 style="color: #155724;">Perfil Sensorial Equilibrado</h3>
+                <p style="color: #155724;">Las puntuaciones son bajas y equilibradas en todos los sistemas. No se detectan índices altos de reactividad sensorial que requieran una prueba física de validación urgente.</p>
+            `;
+  }
+
+  function reiniciar() {
+    localStorage.removeItem('datosUsuario');
+    localStorage.removeItem('resultadosTest');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>
